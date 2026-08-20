@@ -1,0 +1,48 @@
+// Auto-discovers every project folder under `src/Assets/Portfolio Photos`
+// and builds a project entry for each one: folder name -> project name,
+// first image (alphabetically) -> thumbnail, all images -> gallery.
+const rawImages = import.meta.glob(
+  '../Assets/Portfolio Photos/*/*.{jpg,jpeg,JPG,JPEG,png,PNG}',
+  { eager: true, import: 'default' },
+)
+
+// Hand-written blurb per project. Falls back to a generic line for any
+// folder that isn't listed here, so new project folders still work.
+const DESCRIPTIONS = {
+  'Bridal Shower':
+    'A soft, golden-hour celebration full of candid laughter — from the first toast to the last slice of cake, captured as it happened.',
+  'Crypto Monday':
+    "Behind the scenes of a fast-moving fintech meetup, blending stage energy, panel highlights, and candid networking moments.",
+  'Doctor Dental Conference':
+    'Professional coverage of a dental industry conference, from keynote talks and panel discussions to the busy expo floor.',
+  'FTC Solar':
+    'Corporate event photography for a solar energy leader — product showcases, team portraits, and on-site highlights.',
+  'Global Family Office Investment Summit':
+    'An elegant, editorial look at a summit for global investors — panels, receptions, and the quiet moments in between.',
+}
+
+const projectsByFolder = new Map()
+
+Object.entries(rawImages)
+  .sort(([pathA], [pathB]) => pathA.localeCompare(pathB, undefined, { numeric: true }))
+  .forEach(([path, url]) => {
+    const match = path.match(/Portfolio Photos\/([^/]+)\//)
+    if (!match) return
+    const folderName = match[1]
+    if (!projectsByFolder.has(folderName)) {
+      projectsByFolder.set(folderName, [])
+    }
+    projectsByFolder.get(folderName).push(url)
+  })
+
+export const PROJECTS = Array.from(projectsByFolder.entries()).map(
+  ([name, images]) => ({
+    id: name.toLowerCase().replace(/\s+/g, '-'),
+    name,
+    thumbnail: images[0],
+    images,
+    description:
+      DESCRIPTIONS[name] ||
+      `A behind-the-scenes look at ${name}, captured by LujoVisuals.`,
+  }),
+)
