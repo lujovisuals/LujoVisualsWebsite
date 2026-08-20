@@ -1,10 +1,24 @@
 // Auto-discovers every project folder under `src/Assets/Portfolio Photos`
 // and builds a project entry for each one: folder name -> project name,
-// first image (alphabetically) -> thumbnail, all images -> gallery.
+// all images -> gallery. Thumbnails come from `Portfolio Thumbnails`
+// (small dedicated crops, one per folder) so the homepage/portfolio grid
+// doesn't have to download full-size gallery images just to show a card.
 const rawImages = import.meta.glob(
-  '../Assets/Portfolio Photos/*/*.{jpg,jpeg,JPG,JPEG,png,PNG}',
+  '../Assets/Portfolio Photos/*/*.{jpg,jpeg,JPG,JPEG,png,PNG,webp,WEBP}',
   { eager: true, import: 'default' },
 )
+
+const rawThumbnails = import.meta.glob(
+  '../Assets/Portfolio Thumbnails/*.{jpg,jpeg,JPG,JPEG,png,PNG,webp,WEBP}',
+  { eager: true, import: 'default' },
+)
+
+const thumbnailsByFolder = new Map()
+Object.entries(rawThumbnails).forEach(([path, url]) => {
+  const match = path.match(/Portfolio Thumbnails\/(.+)\.\w+$/)
+  if (!match) return
+  thumbnailsByFolder.set(match[1], url)
+})
 
 // Hand-written blurb per project. Falls back to a generic line for any
 // folder that isn't listed here, so new project folders still work.
@@ -39,7 +53,7 @@ export const PROJECTS = Array.from(projectsByFolder.entries()).map(
   ([name, images]) => ({
     id: name.toLowerCase().replace(/\s+/g, '-'),
     name,
-    thumbnail: images[0],
+    thumbnail: thumbnailsByFolder.get(name) || images[0],
     images,
     description:
       DESCRIPTIONS[name] ||
