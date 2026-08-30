@@ -35,7 +35,7 @@ function App() {
           <Featured onSelectProject={handleSelectProject} />
           <About />
           <Faq />
-          <Contact onOpenContact={() => setContactOpen(true)} />
+          <Contact />
         </main>
       )}
       {!activeProject && <Footer />}
