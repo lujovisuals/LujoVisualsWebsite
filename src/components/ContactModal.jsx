@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
 
 const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzdjnvnn'
 
@@ -43,18 +44,30 @@ function ContactModal({ open, onClose }) {
       onClick={onClose}
     >
       <div
-        className="w-full max-w-md rounded-2xl bg-white p-8 shadow-2xl"
+        className="relative w-full max-w-md rounded-2xl bg-white p-8 text-left shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="text-center">
-          <span className="text-lg font-medium tracking-tight text-neutral-900">
-            LUJO<span className="font-light text-neutral-400">VISUALS</span>
-          </span>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close"
+          className="absolute right-6 top-6 text-neutral-400 transition-colors hover:text-neutral-900"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            className="h-5 w-5"
+          >
+            <path d="M6 6l12 12M18 6 6 18" />
+          </svg>
+        </button>
 
         {status === 'success' ? (
-          <div className="mt-6 text-center">
-            <h3 className="text-xl font-bold text-neutral-900">
+          <div className="pr-6">
+            <h3 className="text-2xl font-bold text-neutral-900">
               Message sent
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-500">
@@ -70,12 +83,31 @@ function ContactModal({ open, onClose }) {
           </div>
         ) : (
           <>
-            <h3 className="mt-6 text-center text-xl font-bold text-neutral-900">
-              Let's talk
+            <h3 className="pr-6 text-3xl font-bold tracking-tight text-neutral-900">
+              Contact
             </h3>
-            <p className="mt-2 text-center text-sm leading-relaxed text-neutral-500">
+            <p className="mt-2 text-sm leading-relaxed text-neutral-500">
               Fill out the form below and we'll get back to you shortly.
             </p>
+
+            <div className="mt-6 flex items-center gap-3">
+              <img
+                src={headshotUrl}
+                alt="Peter Nguyen"
+                className="h-11 w-11 rounded-full object-cover"
+              />
+              <div>
+                <p className="text-sm font-semibold text-neutral-900">
+                  Peter Nguyen
+                </p>
+                <a
+                  href="mailto:petervngu@gmail.com"
+                  className="text-xs text-neutral-500 transition-colors hover:text-neutral-900"
+                >
+                  petervngu@gmail.com
+                </a>
+              </div>
+            </div>
 
             <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
               <div>
@@ -124,7 +156,7 @@ function ContactModal({ open, onClose }) {
                   name="subject"
                   type="text"
                   required
-                  placeholder="Let's work together"
+                  placeholder="Subject"
                   className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -156,19 +188,20 @@ function ContactModal({ open, onClose }) {
               <button
                 type="submit"
                 disabled={status === 'submitting'}
-                className="mt-2 w-full rounded-full bg-neutral-900 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-2 flex w-full items-center justify-center gap-2 rounded-full bg-neutral-900 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-neutral-800 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {status === 'submitting' ? 'Sending…' : 'Send Message'}
+                {status === 'submitting' ? (
+                  'Sending…'
+                ) : (
+                  <>
+                    Send Message
+                    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+                      <path d="M2 21l21-9L2 3v7l15 2-15 2z" />
+                    </svg>
+                  </>
+                )}
               </button>
             </form>
-
-            <button
-              type="button"
-              onClick={onClose}
-              className="mt-4 w-full text-center text-xs font-medium text-neutral-400 transition-colors hover:text-neutral-600"
-            >
-              Close
-            </button>
           </>
         )}
       </div>

@@ -5,6 +5,7 @@ import ContactModal from './components/ContactModal'
 import Home from './components/Home'
 import Featured from './components/Featured'
 import About from './components/About'
+import Faq from './components/Faq'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProjectPage from './components/ProjectPage'
@@ -33,7 +34,8 @@ function App() {
           <Home onOpenContact={() => setContactOpen(true)} />
           <Featured onSelectProject={handleSelectProject} />
           <About />
-          <Contact />
+          <Faq />
+          <Contact onOpenContact={() => setContactOpen(true)} />
         </main>
       )}
       {!activeProject && <Footer />}

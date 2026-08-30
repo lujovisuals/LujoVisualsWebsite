@@ -38,7 +38,7 @@ function FloatingContactButton({ onOpenContact, forceVisible }) {
           : 'pointer-events-none translate-y-4 opacity-0'
       }`}
     >
-      Contact Me
+      Contact
     </button>
   )
 }

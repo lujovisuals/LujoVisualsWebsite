@@ -1,4 +1,4 @@
-function Contact() {
+function Contact({ onOpenContact }) {
   return (
     <section
       id="contact"
@@ -14,6 +14,13 @@ function Contact() {
         Use the floating contact button at the bottom of the screen, or reach
         out directly.
       </p>
+      <button
+        type="button"
+        onClick={onOpenContact}
+        className="mt-10 inline-block rounded-full bg-neutral-900 px-8 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-105 hover:bg-neutral-800"
+      >
+        Start a Conversation
+      </button>
     </section>
   )
 }
