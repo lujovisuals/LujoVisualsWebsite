@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { PROJECTS } from '../data/projects'
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
 
@@ -27,83 +27,115 @@ const SLIDES = PROJECTS.slice(0, 4).map((project) => ({
 
 const AUTO_ADVANCE_MS = 4500
 
+// Fixed fan-stack "slots", back to front -- the last slot is always the
+// active/front card. Advancing the carousel shuffles which photo sits in
+// which slot rather than swapping a single image, so the stacked-photo
+// look stays intact while it cycles.
+const SLOTS = [
+  { pos: 'left-4 top-0 h-56 w-44', rotate: -6, z: 10, shadow: 'shadow-lg', dim: 'opacity-70' },
+  { pos: 'right-0 top-6 h-60 w-48', rotate: 6, z: 20, shadow: 'shadow-lg', dim: 'opacity-80' },
+  { pos: 'bottom-8 left-0 h-64 w-52', rotate: -3, z: 30, shadow: 'shadow-xl', dim: 'opacity-90' },
+  { pos: 'bottom-0 right-6 h-72 w-56', rotate: 2, z: 40, shadow: 'shadow-2xl', dim: 'opacity-100' },
+]
+
+const STACK_SPRING = { type: 'spring', stiffness: 260, damping: 28 }
+
 function HeroCarousel() {
   const [index, setIndex] = useState(0)
   const [paused, setPaused] = useState(false)
+  const total = SLIDES.length
 
   useEffect(() => {
-    if (paused || SLIDES.length <= 1) return
+    if (paused || total <= 1) return
     const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % SLIDES.length)
+      setIndex((i) => (i + 1) % total)
     }, AUTO_ADVANCE_MS)
     return () => clearInterval(timer)
-  }, [paused])
+  }, [paused, total])
 
-  if (SLIDES.length === 0) return null
+  if (total === 0) return null
 
-  const goTo = (next) => setIndex((next + SLIDES.length) % SLIDES.length)
-  const current = SLIDES[index]
+  const goTo = (next) => setIndex((next + total) % total)
 
   return (
     <motion.div
       {...springPopIn(0.6)}
-      className="relative mx-auto hidden h-[440px] w-full max-w-md overflow-hidden rounded-2xl border border-neutral-200 shadow-2xl lg:block"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      className="mx-auto hidden flex-col items-center lg:flex"
     >
-      <AnimatePresence mode="wait">
-        <motion.img
-          key={current.id}
-          src={current.src}
-          alt={current.name}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-      </AnimatePresence>
+      <div
+        className="relative h-[420px] w-full max-w-md"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+      >
+        {SLIDES.map((slide, i) => {
+          // How many steps behind the front card this photo currently is.
+          const distance = (i - index + total) % total
+          const slot = SLOTS[total - 1 - distance]
+          const isFront = distance === 0
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-5">
-        <span className="text-sm font-semibold text-white">
-          {current.name}
-        </span>
+          return (
+            <motion.div
+              key={slide.id}
+              layout
+              animate={{ rotate: slot.rotate }}
+              transition={STACK_SPRING}
+              className={`absolute ${slot.pos} ${slot.dim} transition-opacity duration-500`}
+              style={{ zIndex: slot.z }}
+            >
+              <img
+                src={slide.src}
+                alt={slide.name}
+                className={`h-full w-full rounded-2xl border border-neutral-200 object-cover ${slot.shadow}`}
+              />
+              {isFront && (
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 rounded-b-2xl bg-gradient-to-t from-black/70 via-black/10 to-transparent p-4">
+                  <span className="text-sm font-semibold text-white">
+                    {slide.name}
+                  </span>
+                </div>
+              )}
+            </motion.div>
+          )
+        })}
       </div>
 
-      <button
-        type="button"
-        onClick={() => goTo(index - 1)}
-        aria-label="Previous photo"
-        className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-neutral-900 shadow-md backdrop-blur-sm transition-colors hover:bg-white"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      </button>
-      <button
-        type="button"
-        onClick={() => goTo(index + 1)}
-        aria-label="Next photo"
-        className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-neutral-900 shadow-md backdrop-blur-sm transition-colors hover:bg-white"
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
-          <path d="m9 18 6-6-6-6" />
-        </svg>
-      </button>
+      <div className="mt-6 flex items-center gap-4">
+        <button
+          type="button"
+          onClick={() => goTo(index - 1)}
+          aria-label="Previous photo"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 shadow-sm transition-colors hover:bg-neutral-100"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
 
-      <div className="absolute bottom-4 right-5 flex gap-1.5">
-        {SLIDES.map((slide, i) => (
-          <button
-            key={slide.id}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-label={`Go to ${slide.name}`}
-            aria-current={i === index}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
-            }`}
-          />
-        ))}
+        <div className="flex gap-1.5">
+          {SLIDES.map((slide, i) => (
+            <button
+              key={slide.id}
+              type="button"
+              onClick={() => goTo(i)}
+              aria-label={`Go to ${slide.name}`}
+              aria-current={i === index}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                i === index ? 'w-5 bg-neutral-900' : 'w-1.5 bg-neutral-300 hover:bg-neutral-400'
+              }`}
+            />
+          ))}
+        </div>
+
+        <button
+          type="button"
+          onClick={() => goTo(index + 1)}
+          aria-label="Next photo"
+          className="flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 shadow-sm transition-colors hover:bg-neutral-100"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
       </div>
     </motion.div>
   )
