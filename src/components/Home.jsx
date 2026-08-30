@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion'
+import { useEffect, useState } from 'react'
+import { AnimatePresence, motion } from 'framer-motion'
 import { PROJECTS } from '../data/projects'
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
 
@@ -17,9 +18,98 @@ const springPopIn = (delay) => ({
   transition: { type: 'spring', stiffness: 100, damping: 15, delay },
 })
 
+// One photo from each of the first four projects.
+const SLIDES = PROJECTS.slice(0, 4).map((project) => ({
+  id: project.id,
+  name: project.name,
+  src: project.images[0],
+}))
+
+const AUTO_ADVANCE_MS = 4500
+
+function HeroCarousel() {
+  const [index, setIndex] = useState(0)
+  const [paused, setPaused] = useState(false)
+
+  useEffect(() => {
+    if (paused || SLIDES.length <= 1) return
+    const timer = setInterval(() => {
+      setIndex((i) => (i + 1) % SLIDES.length)
+    }, AUTO_ADVANCE_MS)
+    return () => clearInterval(timer)
+  }, [paused])
+
+  if (SLIDES.length === 0) return null
+
+  const goTo = (next) => setIndex((next + SLIDES.length) % SLIDES.length)
+  const current = SLIDES[index]
+
+  return (
+    <motion.div
+      {...springPopIn(0.6)}
+      className="relative mx-auto hidden h-[440px] w-full max-w-md overflow-hidden rounded-2xl border border-neutral-200 shadow-2xl lg:block"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <AnimatePresence mode="wait">
+        <motion.img
+          key={current.id}
+          src={current.src}
+          alt={current.name}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.6, ease: 'easeInOut' }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      </AnimatePresence>
+
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent p-5">
+        <span className="text-sm font-semibold text-white">
+          {current.name}
+        </span>
+      </div>
+
+      <button
+        type="button"
+        onClick={() => goTo(index - 1)}
+        aria-label="Previous photo"
+        className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-neutral-900 shadow-md backdrop-blur-sm transition-colors hover:bg-white"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+      <button
+        type="button"
+        onClick={() => goTo(index + 1)}
+        aria-label="Next photo"
+        className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full bg-white/80 text-neutral-900 shadow-md backdrop-blur-sm transition-colors hover:bg-white"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+
+      <div className="absolute bottom-4 right-5 flex gap-1.5">
+        {SLIDES.map((slide, i) => (
+          <button
+            key={slide.id}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={`Go to ${slide.name}`}
+            aria-current={i === index}
+            className={`h-1.5 rounded-full transition-all duration-300 ${
+              i === index ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'
+            }`}
+          />
+        ))}
+      </div>
+    </motion.div>
+  )
+}
+
 function Home({ onOpenContact }) {
-  // Borrow four project thumbnails for the hero collage stack.
-  const [collageA, collageB, collageC, collageD] = PROJECTS
 
   return (
     <section
@@ -77,41 +167,8 @@ function Home({ onOpenContact }) {
           </motion.div>
         </div>
 
-        {/* Right column: image collage */}
-        <div className="relative mx-auto hidden h-[440px] w-full max-w-md lg:block">
-          {collageD && (
-            <motion.img
-              {...springPopIn(0.5)}
-              src={collageD.thumbnail}
-              alt={collageD.name}
-              className="absolute left-4 top-0 h-56 w-44 -rotate-6 rounded-2xl border border-neutral-200 object-cover shadow-lg"
-            />
-          )}
-          {collageC && (
-            <motion.img
-              {...springPopIn(0.65)}
-              src={collageC.thumbnail}
-              alt={collageC.name}
-              className="absolute right-0 top-6 h-60 w-48 rotate-6 rounded-2xl border border-neutral-200 object-cover shadow-lg"
-            />
-          )}
-          {collageB && (
-            <motion.img
-              {...springPopIn(0.8)}
-              src={collageB.thumbnail}
-              alt={collageB.name}
-              className="absolute bottom-8 left-0 h-64 w-52 -rotate-3 rounded-2xl border border-neutral-200 object-cover shadow-xl transition-transform duration-300 hover:scale-105"
-            />
-          )}
-          {collageA && (
-            <motion.img
-              {...springPopIn(0.95)}
-              src={collageA.thumbnail}
-              alt={collageA.name}
-              className="absolute bottom-0 right-6 h-72 w-56 rotate-2 rounded-2xl border border-neutral-200 object-cover shadow-2xl transition-transform duration-300 hover:scale-105"
-            />
-          )}
-        </div>
+        {/* Right column: photo carousel */}
+        <HeroCarousel />
       </div>
     </section>
   )
