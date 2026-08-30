@@ -12,11 +12,6 @@ function Featured({ onSelectProject }) {
       <h2 className="text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
         Portfolio
       </h2>
-      <p className="mt-5 max-w-xl text-base text-neutral-500">
-        LujoVisuals offers specialized services in real estate, luxury travel, adventure brands, and lifestyle storytelling. Each project is crafted to highlight not just a location or product, but the feeling it evokes.
-
-From cinematic FPV fly-throughs to still photography for marketing campaigns, LujoVisuals is built to move audiences and elevate brands. Explore selected projects below to see the quality and style LujoVisuals delivers
-      </p>
 
       <div className="mt-14 grid w-full max-w-5xl grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
         {PROJECTS.map((project) => (
