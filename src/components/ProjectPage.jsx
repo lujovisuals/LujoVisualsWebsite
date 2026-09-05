@@ -10,9 +10,14 @@ function ProjectPage({ project, onBack }) {
           <span aria-hidden="true">&larr;</span> Back to Portfolio
         </button>
 
-        <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
-          Featured Project
-        </p>
+        <div className="flex flex-wrap items-center gap-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
+            Featured Project
+          </p>
+          <span className="rounded-full bg-neutral-900 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+            {project.mediaTag}
+          </span>
+        </div>
         <h1 className="mt-3 text-4xl font-bold tracking-tight text-neutral-900 sm:text-5xl">
           {project.name}
         </h1>

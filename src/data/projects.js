@@ -35,6 +35,11 @@ const DESCRIPTIONS = {
     'An elegant, editorial look at a summit for global investors — panels, receptions, and the quiet moments in between.',
 }
 
+// Every project defaults to a "Photos" tag. List a project here as
+// 'photo-video' to tag it "Photo/Video" instead, once it actually has
+// video content alongside the photos.
+const MEDIA_TYPES = {}
+
 const projectsByFolder = new Map()
 
 Object.entries(rawImages)
@@ -58,5 +63,6 @@ export const PROJECTS = Array.from(projectsByFolder.entries()).map(
     description:
       DESCRIPTIONS[name] ||
       `A behind-the-scenes look at ${name}, captured by LujoVisuals.`,
+    mediaTag: MEDIA_TYPES[name] === 'photo-video' ? 'Photo/Video' : 'Photos',
   }),
 )
