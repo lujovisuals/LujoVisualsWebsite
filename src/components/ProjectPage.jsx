@@ -14,7 +14,7 @@ function ProjectPage({ project, onBack }) {
           <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
             Featured Project
           </p>
-          <span className="rounded-full bg-neutral-900 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+          <span className="rounded-full bg-neutral-900 px-3 py-1 text-xs font-semibold text-white">
             {project.mediaTag}
           </span>
         </div>

@@ -1,6 +1,6 @@
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
 
-function Contact() {
+function Contact({ onOpenContact }) {
   return (
     <section
       id="contact"
@@ -27,8 +27,9 @@ function Contact() {
           Learn more about how I work and how I can help you and your
           business bring a creative idea to life.
         </p>
-        <a
-          href="mailto:petervngu@gmail.com"
+        <button
+          type="button"
+          onClick={onOpenContact}
           className="mt-6 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-5 py-2.5 text-sm font-semibold text-white transition-transform hover:scale-105 hover:bg-neutral-800"
         >
           <svg
@@ -44,7 +45,7 @@ function Contact() {
             <path d="m3 6.5 9 6.5 9-6.5" />
           </svg>
           Email Me
-        </a>
+        </button>
       </div>
     </section>
   )

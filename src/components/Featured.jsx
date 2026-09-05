@@ -28,7 +28,7 @@ function Featured({ onSelectProject }) {
               loading="lazy"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/5 to-transparent" />
-            <span className="absolute left-4 top-4 rounded-full bg-black/70 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white shadow-md backdrop-blur-sm">
+            <span className="absolute left-4 top-4 rounded-full bg-black/70 px-3 py-1 text-xs font-semibold text-white shadow-md backdrop-blur-sm">
               {project.mediaTag}
             </span>
             <span className="absolute inset-x-0 bottom-0 p-5 text-base font-semibold text-white">
