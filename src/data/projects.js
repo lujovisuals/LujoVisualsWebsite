@@ -43,12 +43,6 @@ const DESCRIPTIONS = {
     'An elegant, editorial look at a summit for global investors — panels, receptions, and the quiet moments in between.',
 }
 
-<<<<<<< Updated upstream
-// Every project defaults to a "Photos" tag. List a project here as
-// 'photo-video' to tag it "Photo/Video" instead, once it actually has
-// video content alongside the photos.
-const MEDIA_TYPES = {}
-=======
 // Videos hosted on Livid (livid.com) or YouTube. For Livid, `id` is the
 // part after /watch/. For YouTube, add `host: 'youtube'` and use the part
 // after youtu.be/.
@@ -97,7 +91,6 @@ const ORDER = [
   'Bridal Shower',
   'Crypto Monday',
 ]
->>>>>>> Stashed changes
 
 const projectsByFolder = new Map()
 
@@ -142,10 +135,4 @@ export const PROJECTS = Array.from(projectsByFolder.entries())
     description:
       DESCRIPTIONS[name] ||
       `A behind-the-scenes look at ${name}, captured by LujoVisuals.`,
-<<<<<<< Updated upstream
-    mediaTag: MEDIA_TYPES[name] === 'photo-video' ? 'Photo/Video' : 'Photos',
-  }),
-)
-=======
   }))
->>>>>>> Stashed changes

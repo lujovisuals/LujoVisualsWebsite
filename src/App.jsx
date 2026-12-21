@@ -5,11 +5,8 @@ import ContactModal from './components/ContactModal'
 import Home from './components/Home'
 import Featured from './components/Featured'
 import About from './components/About'
-<<<<<<< Updated upstream
 import Faq from './components/Faq'
-=======
 import Services from './components/Services'
->>>>>>> Stashed changes
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProjectPage from './components/ProjectPage'
@@ -76,7 +73,7 @@ function App() {
           <Services onOpenContact={() => setContactOpen(true)} />
           <About />
           <Faq />
-          <Contact onOpenContact={() => setContactOpen(true)} />
+          <Contact />
         </main>
       )}
       {!activeProject && <Footer />}
