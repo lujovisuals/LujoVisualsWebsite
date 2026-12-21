@@ -64,7 +64,7 @@ function About() {
           Behind LujoVisuals
         </h2>
         <p className="mt-6 text-base leading-relaxed text-neutral-500">
-          Peter Nguyen is a creator, explorer, and founder of LujoVisuals. With a background in engineering and a passion for adventure, he's built a creative studio dedicated to producing breathtaking imagery. Whether flying drones through mountain passes or capturing intimate lifestyle moments, he believes every project deserves both technical precision and artistic vision. Based in Miami, he collaborates with brands, filmmakers, and storytellers who want to inspire their audiences through powerful visuals.
+          I'm Peter Nguyen, a Miami-based videographer and photographer and the founder of LujoVisuals. I came to this from engineering, so I care about getting the technical details right: clean audio, good light, files delivered on time. Most weeks I'm covering conferences and corporate events, filming listings for real estate agents, and making testimonial and brand videos for local businesses. When I'm not on a job, I'm climbing, hiking and filming outdoors, and I'd love to bring that same energy to adventure and outdoor brands. One person for photo and video, clear packages, and no surprise fees.
         </p>
       </div>
     </section>

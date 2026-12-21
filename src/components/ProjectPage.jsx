@@ -25,6 +25,43 @@ function ProjectPage({ project, onBack }) {
           {project.description}
         </p>
 
+        {project.videos.length > 0 && (
+          <div
+            className={`mt-14 grid grid-cols-1 gap-6 ${
+              project.videos.length > 1 ? 'sm:grid-cols-2' : ''
+            }`}
+          >
+            {project.videos.map((video) => (
+              <figure
+                key={video.id}
+                className={
+                  project.videos.length === 1 && video.shape === 'square'
+                    ? 'mx-auto w-full max-w-xl'
+                    : undefined
+                }
+              >
+                <div
+                  className={`relative w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-sm ${
+                    video.shape === 'square' ? 'aspect-square' : 'aspect-video'
+                  }`}
+                >
+                  <iframe
+                    src={video.embedUrl}
+                    title={`${project.name}: ${video.title}`}
+                    className="absolute inset-0 h-full w-full"
+                    allow="autoplay; fullscreen; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption className="mt-3 text-sm text-neutral-500">
+                  {video.title}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
+
         <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
           {project.images.map((src, index) => (
             <img

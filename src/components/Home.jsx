@@ -159,23 +159,34 @@ function Home({ onOpenContact }) {
           </motion.div>
 
           <motion.div {...fadeSlideIn(0.1)}>
+<<<<<<< Updated upstream
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
               Film &amp; Photography Studio
+=======
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
+              Miami Photo &amp; Video
+>>>>>>> Stashed changes
             </p>
           </motion.div>
 
           <motion.div {...fadeSlideIn(0.3)}>
             <h1 className="mt-5 max-w-4xl text-5xl font-bold tracking-tight text-neutral-900 sm:text-6xl md:text-7xl">
-              Visual stories, told with intention.
+              Photo and video that gets you booked, seen and sold.
             </h1>
           </motion.div>
 
           <motion.div {...fadeSlideIn(0.5)}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-neutral-500 lg:mx-0">
+<<<<<<< Updated upstream
               hello, I&apos;m <span className="font-semibold text-neutral-900">Peter</span> - a mixed-media specialist based out of <span className="font-semibold text-neutral-900">Miami, Florida</span>.
             </p>
             <p className="mx-auto mt-2 max-w-xl text-lg text-neutral-500 lg:mx-0">
               I execute photo and video.
+=======
+              Events, real estate and brand stories across South Florida, with
+              fast delivery and same-day reels so you can post while it still
+              matters.
+>>>>>>> Stashed changes
             </p>
           </motion.div>
 
@@ -196,6 +207,12 @@ function Home({ onOpenContact }) {
               />
               Send Me A Message
             </button>
+            <a
+              href="#services"
+              className="mt-4 ml-0 inline-block rounded-full border border-neutral-300 px-8 py-3.5 text-sm font-semibold text-neutral-900 transition-transform hover:scale-105 hover:border-neutral-900 sm:ml-3"
+            >
+              See Services
+            </a>
           </motion.div>
         </div>
 

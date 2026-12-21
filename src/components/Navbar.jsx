@@ -1,6 +1,7 @@
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
   { label: 'Portfolio', href: '#featured' },
+  { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
 ]
 
