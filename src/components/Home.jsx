@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { PROJECTS } from '../data/projects'
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
 import { GridLines, Glow } from './Decor'
@@ -147,6 +147,85 @@ function HeroCarousel() {
   )
 }
 
+// Small-screen version of the photo stack (phones and narrow windows,
+// where the big carousel is hidden): a fan of three photos that slowly
+// rotates through the same projects.
+const FAN = [
+  { pos: 'left-0 top-6 h-48 w-36', rotate: -9, z: 10 },
+  { pos: 'right-0 top-6 h-48 w-36', rotate: 9, z: 20 },
+  { pos: 'left-1/2 top-0 h-56 w-44 -ml-22', rotate: 0, z: 30 },
+]
+
+function MobileFan() {
+  const [start, setStart] = useState(0)
+  const total = SLIDES.length
+
+  useEffect(() => {
+    if (total <= 3) return
+    const timer = setInterval(() => setStart((i) => (i + 1) % total), AUTO_ADVANCE_MS)
+    return () => clearInterval(timer)
+  }, [total])
+
+  if (total === 0) return null
+  const shown = FAN.map((_, i) => SLIDES[(start + i) % total])
+
+  return (
+    <motion.div
+      {...springPopIn(0.8)}
+      className="relative mx-auto mt-12 h-60 w-full max-w-xs lg:hidden"
+      aria-hidden="true"
+    >
+      {FAN.map((spot, i) => {
+        const slide = shown[i]
+        return (
+          <div
+            key={spot.pos}
+            className={`absolute ${spot.pos} overflow-hidden rounded-2xl border-2 border-white bg-neutral-200 shadow-xl`}
+            style={{ transform: `rotate(${spot.rotate}deg)`, zIndex: spot.z }}
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.img
+                key={slide.id}
+                src={slide.src}
+                alt=""
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.6 }}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            </AnimatePresence>
+          </div>
+        )
+      })}
+    </motion.div>
+  )
+}
+
+// Bouncing arrow at the bottom of the hero that hints there's more below.
+function ScrollCue() {
+  return (
+    <motion.button
+      type="button"
+      aria-label="Scroll to see my work"
+      onClick={() =>
+        document.getElementById('featured')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+      }
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1, y: [0, 8, 0] }}
+      transition={{
+        opacity: { delay: 1.4, duration: 0.6 },
+        y: { delay: 1.4, duration: 1.8, repeat: Infinity, ease: 'easeInOut' },
+      }}
+      className="absolute bottom-6 left-1/2 -ml-6 flex h-12 w-12 items-center justify-center rounded-full border border-neutral-200 bg-white/80 text-neutral-700 shadow-md backdrop-blur-sm transition-colors hover:bg-neutral-900 hover:text-white"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5">
+        <path d="M12 5v14M5 12l7 7 7-7" />
+      </svg>
+    </motion.button>
+  )
+}
+
 function Home({ onOpenContact }) {
 
   return (
@@ -214,11 +293,15 @@ function Home({ onOpenContact }) {
               See Services
             </button>
           </motion.div>
+
+          <MobileFan />
         </div>
 
         {/* Right column: photo carousel */}
         <HeroCarousel />
       </div>
+
+      <ScrollCue />
     </section>
   )
 }
