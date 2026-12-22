@@ -22,7 +22,7 @@ const springPopIn = (delay) => ({
 const SLIDES = PROJECTS.slice(0, 4).map((project) => ({
   id: project.id,
   name: project.name,
-  src: project.images[0],
+  src: project.images[0] || project.thumbnail,
 }))
 
 const AUTO_ADVANCE_MS = 4500
@@ -159,13 +159,8 @@ function Home({ onOpenContact }) {
           </motion.div>
 
           <motion.div {...fadeSlideIn(0.1)}>
-<<<<<<< Updated upstream
             <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
-              Film &amp; Photography Studio
-=======
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
               Miami Photo &amp; Video
->>>>>>> Stashed changes
             </p>
           </motion.div>
 
@@ -177,22 +172,17 @@ function Home({ onOpenContact }) {
 
           <motion.div {...fadeSlideIn(0.5)}>
             <p className="mx-auto mt-6 max-w-xl text-lg text-neutral-500 lg:mx-0">
-<<<<<<< Updated upstream
               hello, I&apos;m <span className="font-semibold text-neutral-900">Peter</span> - a mixed-media specialist based out of <span className="font-semibold text-neutral-900">Miami, Florida</span>.
             </p>
             <p className="mx-auto mt-2 max-w-xl text-lg text-neutral-500 lg:mx-0">
-              I execute photo and video.
-=======
               Events, real estate and brand stories across South Florida, with
-              fast delivery and same-day reels so you can post while it still
-              matters.
->>>>>>> Stashed changes
+              fast delivery and same-day reels.
             </p>
           </motion.div>
 
           <motion.div
             {...fadeSlideIn(0.7)}
-            className="mt-10 flex justify-center lg:justify-start"
+            className="mt-10 flex flex-wrap items-center justify-center gap-3 lg:justify-start"
           >
             <button
               type="button"
@@ -209,7 +199,7 @@ function Home({ onOpenContact }) {
             </button>
             <a
               href="#services"
-              className="mt-4 ml-0 inline-block rounded-full border border-neutral-300 px-8 py-3.5 text-sm font-semibold text-neutral-900 transition-transform hover:scale-105 hover:border-neutral-900 sm:ml-3"
+              className="inline-block rounded-full border border-neutral-300 px-6 py-3.5 text-sm font-semibold text-neutral-900 transition-transform hover:scale-105 hover:border-neutral-900"
             >
               See Services
             </a>
