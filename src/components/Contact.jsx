@@ -23,12 +23,11 @@ function Contact({ onOpenContact }) {
           className="h-12 w-12 rounded-full object-cover"
         />
         <p className="mt-5 text-2xl font-semibold leading-snug">
-          <span className="text-neutral-400">Have a follow-up question? </span>
-          <span className="text-neutral-900">Send me an email!</span>
+          <span className="block text-neutral-400">Have a project in mind?</span>
+          <span className="block text-neutral-900">Tell me about it.</span>
         </p>
         <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-          Learn more about how I work and how I can help you and your
-          business bring a creative idea to life.
+          Send me your date, location and what you need, and I'll reply with a quote, usually the same day.
         </p>
         <button
           type="button"
@@ -47,7 +46,7 @@ function Contact({ onOpenContact }) {
             <rect x="2.5" y="4.5" width="19" height="15" rx="3" />
             <path d="m3 6.5 9 6.5 9-6.5" />
           </svg>
-          Email Me
+          Start a Project
         </button>
       </div>
     </section>

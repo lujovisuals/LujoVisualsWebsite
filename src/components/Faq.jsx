@@ -2,32 +2,32 @@ import { useState } from 'react'
 
 const FAQS = [
   {
-    q: 'What types of projects do you take on?',
-    a: 'Commercial cutdowns, brand docs, social-first reels, and event/session coverage. I work directly with brands, agencies, and creators who need pacing that matches platform algorithms.',
+    q: 'What kinds of projects do you take on?',
+    a: 'Events and conferences, real estate listings, customer testimonials and brand stories, and social content for restaurants and small businesses. If it needs photo or video, ask me.',
   },
   {
     q: 'How does pricing work?',
-    a: "Every shoot is scoped to your timeline, deliverables, and distribution needs. I'll send a transparent breakdown after our initial call so there are no surprises. Typically, payments are structured as a 50% deposit, with the balance due upon final delivery.",
+    a: "Every project is quoted on time on site, what you need delivered, and how fast you need it. Send me your date and the details, and I'll reply with a clear quote, usually the same day. A 50% deposit books your date, and the balance is due on delivery.",
   },
   {
-    q: "What's your typical turnaround time?",
-    a: 'Rough cuts in 1–2 business days. Final delivery (color grade, sound mix, platform formatting) in 3–5 days depending on scope and revision rounds.',
+    q: 'How fast will I get my photos and videos?',
+    a: 'Edited photos usually within 24–48 hours, and finished videos within 5–7 days. Rush delivery and same-day reels for events are available when booked ahead.',
   },
   {
     q: 'How many revisions are included?',
-    a: 'Two structured revision rounds are included in every edit. Additional rounds or format variations can be added at a flat rate.',
+    a: 'Two rounds of revisions are included on every video. Extra rounds can be added if you need them.',
   },
   {
-    q: 'What deliverables will I receive?',
-    a: 'Platform-optimized exports (MP4/MOV), project files on request, and a delivery folder with labeled assets.',
+    q: 'What will I receive?',
+    a: 'Edited photos and finished videos, exported for wherever you\'re posting them: widescreen for your website and YouTube, vertical for Reels and TikTok. Everything arrives in one organized download folder. Raw footage is available as an add-on.',
   },
   {
-    q: 'Do you shoot locally or travel?',
-    a: 'Both. Based in Miami, FL. I cover travel within South Florida at standard rates. International & out-of-state shoots are scoped separately.',
+    q: 'Do you shoot both photo and video?',
+    a: 'Yes. One booking covers both, so you get photos and video from the same day without coordinating two people.',
   },
   {
-    q: 'Do you shoot outside your home region?',
-    a: "Yes. I'm available for location work and travel. Expenses are handled either at client cost or built into a higher day rate depending on distance and scope.",
+    q: 'Do you travel?',
+    a: "I'm based in Miami and shoot across South Florida. I'm also available for shoots out of state and abroad, with travel costs included in your quote.",
   },
 ]
 

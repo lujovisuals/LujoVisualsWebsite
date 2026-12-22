@@ -71,7 +71,7 @@ function ContactModal({ open, onClose }) {
               Message sent
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-              Thanks for reaching out — we'll get back to you shortly.
+              Thanks for reaching out. I'll get back to you shortly, usually the same day.
             </p>
             <button
               type="button"
@@ -87,7 +87,7 @@ function ContactModal({ open, onClose }) {
               Contact
             </h3>
             <p className="mt-2 text-sm leading-relaxed text-neutral-500">
-              Fill out the form below and we'll get back to you shortly.
+              Tell me what you're planning and I'll reply with a quote, usually the same day.
             </p>
 
             <div className="mt-6 flex items-center gap-3">
@@ -144,21 +144,46 @@ function ContactModal({ open, onClose }) {
                 />
               </div>
 
-              <div>
-                <label
-                  htmlFor="contact-subject"
-                  className="mb-1 block text-xs font-medium text-neutral-600"
-                >
-                  Subject
-                </label>
-                <input
-                  id="contact-subject"
-                  name="subject"
-                  type="text"
-                  required
-                  placeholder="Subject"
-                  className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900"
-                />
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label
+                    htmlFor="contact-type"
+                    className="mb-1 block text-xs font-medium text-neutral-600"
+                  >
+                    Type of shoot
+                  </label>
+                  <select
+                    id="contact-type"
+                    name="shoot_type"
+                    required
+                    defaultValue=""
+                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900 bg-white"
+                  >
+                    <option value="" disabled>
+                      Choose one
+                    </option>
+                    <option>Event or conference</option>
+                    <option>Real estate</option>
+                    <option>Testimonial or brand video</option>
+                    <option>Restaurant or small business</option>
+                    <option>Something else</option>
+                  </select>
+                </div>
+                <div>
+                  <label
+                    htmlFor="contact-when"
+                    className="mb-1 block text-xs font-medium text-neutral-600"
+                  >
+                    Date and location
+                  </label>
+                  <input
+                    id="contact-when"
+                    name="date_and_location"
+                    type="text"
+                    placeholder="e.g. Mar 3, Brickell"
+                    className="w-full rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900"
+                  />
+                </div>
               </div>
 
               <div>
@@ -166,14 +191,14 @@ function ContactModal({ open, onClose }) {
                   htmlFor="contact-message"
                   className="mb-1 block text-xs font-medium text-neutral-600"
                 >
-                  Message
+                  About your project
                 </label>
                 <textarea
                   id="contact-message"
                   name="message"
                   rows={4}
                   required
-                  placeholder="Tell us a bit about your project..."
+                  placeholder="What do you need? e.g. a 90-second recap and photos of a one-day conference"
                   className="w-full resize-none rounded-lg border border-neutral-200 px-3 py-2 text-sm text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-neutral-900"
                 />
               </div>
@@ -181,7 +206,7 @@ function ContactModal({ open, onClose }) {
               {status === 'error' && (
                 <p className="text-xs font-medium text-red-500">
                   Something went wrong sending your message. Please try again,
-                  or email us directly.
+                  or email me directly.
                 </p>
               )}
 

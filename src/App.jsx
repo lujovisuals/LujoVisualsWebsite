@@ -39,6 +39,11 @@ function App() {
   // Sync state with the browser's actual back/forward navigation.
   useEffect(() => {
     const onPopState = (event) => {
+      // A plain section link like #services isn't a page change: let the
+      // browser scroll to it and leave the current view alone.
+      const hash = window.location.hash
+      if (!event.state && hash && !hash.startsWith('#/')) return
+
       const projectId = event.state?.projectId
       const project = projectId
         ? PROJECTS.find((p) => p.id === projectId)

@@ -52,8 +52,8 @@ const DESCRIPTIONS = {
 // as long as it has a thumbnail in `Portfolio Thumbnails`.
 const VIDEOS = {
   'Real Estate': [
-    { title: 'Listing film 1', id: '5bFLd91G5jw', host: 'youtube', shape: 'wide' },
-    { title: 'Listing film 2', id: '5wDn2ZRmdL0', host: 'youtube', shape: 'wide' },
+    { title: 'Coral Gables home tour', id: '5bFLd91G5jw', host: 'youtube', shape: 'wide' },
+    { title: 'Coral Gables listing walkthrough', id: '5wDn2ZRmdL0', host: 'youtube', shape: 'wide' },
   ],
   'Global Family Office Investment Summit': [
     { title: 'Summit highlight film', id: '80zxOAMi2oIo', shape: 'wide' },
@@ -78,6 +78,14 @@ const VIDEOS = {
   'Vivo Smartphone Photoshoot': [
     { title: 'Behind the scenes', id: 'tOF7FZmQIzAq', shape: 'wide' },
   ],
+}
+
+// Where each card cover is cropped when the card is wider than the
+// image (phones show landscape cards). First value = left/right,
+// second = up/down: '50% 0%' keeps the top, '50% 100%' keeps the bottom.
+// Anything not listed is centered ('50% 50%').
+const COVER_POSITION = {
+  'Miami Swim Week': '50% 0%',
 }
 
 // Category for the filter buttons on the Portfolio page.
@@ -154,6 +162,7 @@ export const PROJECTS = Array.from(projectsByFolder.entries())
           : `https://livid.com/embed/${video.id}`,
     })),
     category: CATEGORIES[name] || 'Other',
+    coverPosition: COVER_POSITION[name] || '50% 50%',
     description:
       DESCRIPTIONS[name] ||
       `A behind-the-scenes look at ${name}, captured by LujoVisuals.`,

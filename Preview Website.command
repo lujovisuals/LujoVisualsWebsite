@@ -2,6 +2,8 @@
 # Double-click to preview the LujoVisuals site locally.
 # Opens http://localhost:5173 in your browser. Close this window
 # (or press Control + C) to stop the preview.
+# To view it on your iPhone: same Wi-Fi as this Mac, then open the
+# "Network" address printed below in Safari on the phone.
 
 cd "$(dirname "$0")" || exit 1
 
@@ -21,4 +23,8 @@ if [ ! -f node_modules/.installed-on-mac ]; then
   }
 fi
 
-npm run dev -- --open
+IP=$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null)
+echo ""
+echo "  On your iPhone (same Wi-Fi), open:  http://${IP:-<your-mac-ip>}:5173"
+echo ""
+npm run dev -- --open --host
