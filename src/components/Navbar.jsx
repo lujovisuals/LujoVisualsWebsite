@@ -1,6 +1,6 @@
 const NAV_LINKS = [
   { label: 'Home', href: '#home' },
-  { label: 'Portfolio', href: '#featured' },
+  { label: 'Portfolio', href: '#/portfolio' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
 ]
@@ -19,7 +19,7 @@ function scrollToId(href) {
 // `onNavigate` is provided when a non-scrolling view (like a project detail
 // page) is currently showing — it swaps back to the main page first, then
 // the scroll runs once that page's sections exist in the DOM.
-function Navbar({ onNavigate }) {
+function Navbar({ onNavigate, onOpenPortfolio }) {
   const goTo = (href) => {
     if (onNavigate) onNavigate()
     requestAnimationFrame(() => {
@@ -38,38 +38,47 @@ function Navbar({ onNavigate }) {
 
   const handleNavClick = (event, href) => {
     event.preventDefault()
+    if (href === '#/portfolio') {
+      onOpenPortfolio?.()
+      return
+    }
     goTo(href)
   }
 
   return (
-    <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md">
-      <nav className="flex w-full items-center px-8 py-6">
-        {/* Left: Logo (hidden on mobile so the links can sit dead center) */}
-        <div className="flex-1 flex justify-start">
+    <header className="pointer-events-none fixed top-0 z-50 w-full">
+      <nav className="flex w-full items-center px-4 py-4 sm:px-8 sm:py-5">
+        {/* Left: Lujo icon (hidden on mobile so the links can sit dead center) */}
+        <div className="flex flex-1 justify-start">
           <a
             href="#home"
             onClick={handleLogoClick}
-            className="hidden text-lg font-medium tracking-tight text-neutral-900 sm:block"
+            aria-label="LujoVisuals home"
+            className="pointer-events-auto hidden transition-transform hover:scale-105 sm:block"
           >
-            LUJO<span className="font-light text-neutral-400">VISUALS</span>
+            <img
+              src="/favicon.svg"
+              alt="LujoVisuals"
+              className="h-11 w-11 rounded-xl shadow-md"
+            />
           </a>
         </div>
 
-        {/* Center: Links */}
-        <div className="flex gap-8 justify-center items-center">
+        {/* Center: links in a floating pill */}
+        <div className="pointer-events-auto flex items-center gap-1 rounded-full border border-neutral-200/80 bg-white/80 p-1.5 shadow-lg shadow-neutral-900/5 backdrop-blur-md">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}
               onClick={(e) => handleNavClick(e, link.href)}
-              className="text-sm font-medium text-neutral-800 transition-colors hover:text-neutral-500"
+              className="rounded-full px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors hover:bg-neutral-900 hover:text-white sm:px-5"
             >
               {link.label}
             </a>
           ))}
         </div>
 
-        {/* Right: empty, balances the logo */}
+        {/* Right: empty, balances the icon */}
         <div className="flex-1"></div>
       </nav>
     </header>

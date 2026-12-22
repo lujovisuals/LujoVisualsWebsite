@@ -10,12 +10,14 @@ import Services from './components/Services'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import ProjectPage from './components/ProjectPage'
+import PortfolioPage from './components/PortfolioPage'
 import { PROJECTS } from './data/projects'
 
 // A project view gets its own hash (e.g. #/project/bridal-shower) pushed
 // onto browser history, so the back/forward buttons work even though
 // this is otherwise a single-page app with no router.
 const projectHash = (id) => `#/project/${id}`
+const PORTFOLIO_HASH = '#/portfolio'
 
 function projectFromHash(hash) {
   const match = hash.match(/^#\/project\/(.+)$/)
@@ -23,9 +25,14 @@ function projectFromHash(hash) {
   return PROJECTS.find((p) => p.id === match[1]) || null
 }
 
+const cleanUrl = () => window.location.pathname + window.location.search
+
 function App() {
   const [activeProject, setActiveProject] = useState(() =>
     projectFromHash(window.location.hash),
+  )
+  const [onPortfolio, setOnPortfolio] = useState(
+    () => window.location.hash === PORTFOLIO_HASH,
   )
   const [contactOpen, setContactOpen] = useState(false)
 
@@ -35,8 +42,11 @@ function App() {
       const projectId = event.state?.projectId
       const project = projectId
         ? PROJECTS.find((p) => p.id === projectId)
-        : null
-      setActiveProject(project)
+        : projectFromHash(window.location.hash)
+      setActiveProject(project || null)
+      setOnPortfolio(
+        event.state?.page === 'portfolio' || window.location.hash === PORTFOLIO_HASH,
+      )
       window.scrollTo({ top: 0, behavior: 'instant' })
     }
     window.addEventListener('popstate', onPopState)
@@ -49,38 +59,75 @@ function App() {
     window.history.pushState({ projectId: project.id }, '', projectHash(project.id))
   }
 
-  const handleBackToMain = () => {
+  const openPortfolio = () => {
     setActiveProject(null)
-    if (window.history.state?.projectId) {
-      // Consume the history entry we pushed when opening the project,
-      // so the back button doesn't just re-open it.
-      window.history.back()
-    } else if (window.location.hash) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+    setOnPortfolio(true)
+    window.scrollTo({ top: 0, behavior: 'instant' })
+    if (window.location.hash !== PORTFOLIO_HASH) {
+      window.history.pushState({ page: 'portfolio' }, '', PORTFOLIO_HASH)
     }
   }
 
+  // "Back" from a project returns to wherever it was opened from
+  // (the homepage or the Portfolio page).
+  const handleBackFromProject = () => {
+    if (window.history.state?.projectId) {
+      window.history.back()
+    } else {
+      setActiveProject(null)
+      window.history.replaceState(null, '', onPortfolio ? PORTFOLIO_HASH : cleanUrl())
+    }
+  }
+
+  const handleBackFromPortfolio = () => {
+    if (window.history.state?.page === 'portfolio') {
+      window.history.back()
+    } else {
+      setOnPortfolio(false)
+      window.history.replaceState(null, '', cleanUrl())
+    }
+  }
+
+  // Used by the top menu to get back to the homepage sections.
+  const goHome = () => {
+    setActiveProject(null)
+    setOnPortfolio(false)
+    if (window.location.hash) {
+      window.history.pushState(null, '', cleanUrl())
+    }
+  }
+
+  const onHome = !activeProject && !onPortfolio
+
   return (
     <div className="min-h-screen bg-white">
-      <Navbar onNavigate={activeProject ? handleBackToMain : undefined} />
+      <Navbar
+        onNavigate={onHome ? undefined : goHome}
+        onOpenPortfolio={openPortfolio}
+      />
 
       {activeProject ? (
-        <ProjectPage project={activeProject} onBack={handleBackToMain} />
+        <ProjectPage project={activeProject} onBack={handleBackFromProject} />
+      ) : onPortfolio ? (
+        <PortfolioPage
+          onSelectProject={handleSelectProject}
+          onBack={handleBackFromPortfolio}
+        />
       ) : (
         <main>
           <Home onOpenContact={() => setContactOpen(true)} />
-          <Featured onSelectProject={handleSelectProject} />
+          <Featured onSelectProject={handleSelectProject} onViewAll={openPortfolio} />
           <Services onOpenContact={() => setContactOpen(true)} />
           <About />
           <Faq />
           <Contact onOpenContact={() => setContactOpen(true)} />
         </main>
       )}
-      {!activeProject && <Footer />}
+      {onHome && <Footer />}
 
       <FloatingContactButton
         onOpenContact={() => setContactOpen(true)}
-        forceVisible={Boolean(activeProject)}
+        forceVisible={!onHome}
       />
       <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
     </div>

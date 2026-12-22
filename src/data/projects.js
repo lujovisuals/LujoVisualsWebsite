@@ -46,7 +46,8 @@ const DESCRIPTIONS = {
 // Videos hosted on Livid (livid.com) or YouTube. For Livid, `id` is the
 // part after /watch/. For YouTube, add `host: 'youtube'` and use the part
 // after youtu.be/.
-// `shape` sets the player's aspect ratio: 'wide' (16:9) or 'square' (1:1).
+// `shape` sets the player's aspect ratio to match the video:
+// 'wide' (16:9), 'vertical' (9:16) or 'square' (1:1).
 // A project here with no photo folder still gets its own card and page,
 // as long as it has a thumbnail in `Portfolio Thumbnails`.
 const VIDEOS = {
@@ -64,20 +65,40 @@ const VIDEOS = {
     { title: 'FTC Solar LinkedIn video', id: 'BP6pi2YI-Xes', shape: 'wide' },
   ],
   'Bridal Shower': [
-    { title: 'Bridal shower recap', id: '_wbczBuNG437', shape: 'square' },
+    { title: 'Bridal shower recap', id: 'EfBbXA5ORer7', shape: 'vertical' },
   ],
   'Miami Swim Week': [
-    { title: 'Fashion show', id: '_n9l74d8LyTg', shape: 'square' },
-    { title: 'Backstage', id: 'WmK7-Ey9BQve', shape: 'square' },
+    { title: 'Fashion show', id: '3fjlfFCAjYQf', shape: 'vertical' },
+    { title: 'Backstage', id: 'UKEmGWvsfyhf', shape: 'vertical' },
   ],
   AmigosMeet: [
-    { title: 'Salsa night', id: 'jssNuElLFOUW', shape: 'square' },
-    { title: 'Community walk', id: 's65hjbEFmxnF', shape: 'square' },
+    { title: 'Salsa night', id: 'ma-J4yrZdiEY', shape: 'vertical' },
+    { title: 'Community walk', id: 'w5jmXVsPSKH_', shape: 'vertical' },
   ],
   'Vivo Smartphone Photoshoot': [
     { title: 'Behind the scenes', id: 'tOF7FZmQIzAq', shape: 'wide' },
   ],
 }
+
+// Category for the filter buttons on the Portfolio page.
+// Anything not listed here shows up under "Other".
+const CATEGORIES = {
+  'Global Family Office Investment Summit': 'Events',
+  'Doctor Dental Conference': 'Events',
+  'Crypto Monday': 'Events',
+  'Bridal Shower': 'Events',
+  AmigosMeet: 'Events',
+  'Real Estate': 'Real Estate',
+  'Miami Swim Week': 'Brand & Fashion',
+  'Vivo Smartphone Photoshoot': 'Brand & Fashion',
+  'FTC Solar': 'Corporate',
+}
+
+// Order of the filter buttons.
+export const CATEGORY_ORDER = ['Events', 'Real Estate', 'Brand & Fashion', 'Corporate', 'Other']
+
+// How many projects the homepage shows before "View all work".
+export const FEATURED_COUNT = 9
 
 // Order of the portfolio cards. Anything not listed goes at the end.
 const ORDER = [
@@ -132,6 +153,7 @@ export const PROJECTS = Array.from(projectsByFolder.entries())
           ? `https://www.youtube-nocookie.com/embed/${video.id}?rel=0`
           : `https://livid.com/embed/${video.id}`,
     })),
+    category: CATEGORIES[name] || 'Other',
     description:
       DESCRIPTIONS[name] ||
       `A behind-the-scenes look at ${name}, captured by LujoVisuals.`,

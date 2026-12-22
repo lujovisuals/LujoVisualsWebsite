@@ -1,4 +1,5 @@
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
+import { Rings, Glow } from './Decor'
 
 const SOCIAL_LINKS = [
   {
@@ -33,8 +34,10 @@ function About() {
   return (
     <section
       id="about"
-      className="flex min-h-screen scroll-mt-16 flex-col items-center justify-center gap-12 bg-neutral-50 px-6 py-24 text-center lg:flex-row lg:gap-16 lg:text-left"
+      className="relative isolate flex min-h-screen scroll-mt-16 flex-col items-center justify-center gap-12 overflow-hidden bg-neutral-50 px-6 py-24 text-center lg:flex-row lg:gap-16 lg:text-left"
     >
+      <Rings className="-left-48 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2" />
+      <Glow className="left-[20%] top-1/3 h-80 w-80" color="rgba(214,170,120,0.12)" />
       <div className="relative shrink-0">
         <img
           src={headshotUrl}

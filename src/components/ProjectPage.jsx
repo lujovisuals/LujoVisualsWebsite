@@ -7,7 +7,7 @@ function ProjectPage({ project, onBack }) {
           onClick={onBack}
           className="mb-10 inline-flex items-center gap-2 text-sm font-medium text-neutral-500 transition-colors hover:text-neutral-900"
         >
-          <span aria-hidden="true">&larr;</span> Back to Portfolio
+          <span aria-hidden="true">&larr;</span> Back
         </button>
 
         <div className="flex flex-wrap items-center gap-3">
@@ -29,20 +29,30 @@ function ProjectPage({ project, onBack }) {
           <div
             className={`mt-14 grid grid-cols-1 gap-6 ${
               project.videos.length > 1 ? 'sm:grid-cols-2' : ''
+            } ${
+              project.videos.every((v) => v.shape === 'vertical')
+                ? 'mx-auto max-w-3xl'
+                : ''
             }`}
           >
             {project.videos.map((video) => (
               <figure
                 key={video.id}
                 className={
-                  project.videos.length === 1 && video.shape === 'square'
-                    ? 'mx-auto w-full max-w-xl'
-                    : undefined
+                  video.shape === 'vertical'
+                    ? 'mx-auto w-full max-w-sm'
+                    : project.videos.length === 1 && video.shape === 'square'
+                      ? 'mx-auto w-full max-w-xl'
+                      : undefined
                 }
               >
                 <div
                   className={`relative w-full overflow-hidden rounded-2xl bg-neutral-900 shadow-sm ${
-                    video.shape === 'square' ? 'aspect-square' : 'aspect-video'
+                    video.shape === 'vertical'
+                      ? 'aspect-[9/16]'
+                      : video.shape === 'square'
+                        ? 'aspect-square'
+                        : 'aspect-video'
                   }`}
                 >
                   <iframe

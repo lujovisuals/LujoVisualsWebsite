@@ -1,11 +1,14 @@
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
+import { GridLines, Glow } from './Decor'
 
 function Contact({ onOpenContact }) {
   return (
     <section
       id="contact"
-      className="flex min-h-screen scroll-mt-16 flex-col items-center justify-center bg-white px-6 text-center"
+      className="relative isolate flex min-h-screen scroll-mt-16 flex-col items-center justify-center overflow-hidden bg-white px-6 text-center"
     >
+      <GridLines fade="ellipse 55% 50% at 50% 55%" />
+      <Glow className="left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2" />
       <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
         Get In Touch
       </p>

@@ -1,3 +1,5 @@
+import { CornerMarks, GridLines, Rings } from './Decor'
+
 const SERVICES = [
   {
     name: 'Events & Conferences',
@@ -47,8 +49,10 @@ function Services({ onOpenContact }) {
   return (
     <section
       id="services"
-      className="scroll-mt-16 bg-white px-6 py-24"
+      className="relative isolate scroll-mt-16 overflow-hidden bg-white px-6 py-24"
     >
+      <GridLines size={64} opacity={0.05} fade="ellipse 60% 45% at 50% 0%" />
+      <Rings className="-right-40 top-1/3 h-[34rem] w-[34rem]" />
       <div className="mx-auto max-w-5xl text-center">
         <p className="mb-4 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
           Services
@@ -62,7 +66,8 @@ function Services({ onOpenContact }) {
         </p>
       </div>
 
-      <div className="mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="relative mx-auto mt-14 grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2">
+        <CornerMarks />
         {SERVICES.map((service) => (
           <div
             key={service.name}

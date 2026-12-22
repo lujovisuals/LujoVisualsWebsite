@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import { PROJECTS } from '../data/projects'
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
+import { GridLines, Glow } from './Decor'
 
 // Smooth ease-out curve shared by the left-column entrance animations.
 const EASE = [0.22, 1, 0.36, 1]
@@ -146,8 +147,11 @@ function Home({ onOpenContact }) {
   return (
     <section
       id="home"
-      className="flex min-h-screen scroll-mt-16 items-center bg-white px-6 py-32"
+      className="relative isolate flex min-h-screen scroll-mt-16 items-center overflow-hidden bg-white px-6 py-32"
     >
+      <GridLines fade="ellipse 75% 65% at 50% 45%" />
+      <Glow className="right-[8%] top-1/4 h-96 w-96" />
+      <Glow className="left-[5%] bottom-[10%] h-72 w-72" color="rgba(214,170,120,0.14)" />
       <div className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-16 lg:grid-cols-2">
         {/* Left column: text & button */}
         <div className="text-center lg:text-left">
@@ -158,25 +162,19 @@ function Home({ onOpenContact }) {
             </span>
           </motion.div>
 
-          <motion.div {...fadeSlideIn(0.1)}>
-            <p className="mt-6 text-xs font-semibold uppercase tracking-[0.3em] text-neutral-400">
-              Miami Photo &amp; Video
-            </p>
-          </motion.div>
-
-          <motion.div {...fadeSlideIn(0.3)}>
-            <h1 className="mt-5 max-w-4xl text-5xl font-bold tracking-tight text-neutral-900 sm:text-6xl md:text-7xl">
-              Photo and video that gets you booked, seen and sold.
+          <motion.div {...fadeSlideIn(0.2)}>
+            <h1 className="mt-6 max-w-4xl text-5xl font-bold tracking-tight text-neutral-900 sm:text-6xl">
+              Hi, I&apos;m Peter Nguyen.
             </h1>
           </motion.div>
 
-          <motion.div {...fadeSlideIn(0.5)}>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-neutral-500 lg:mx-0">
-              hello, I&apos;m <span className="font-semibold text-neutral-900">Peter</span> - a mixed-media specialist based out of <span className="font-semibold text-neutral-900">Miami, Florida</span>.
+          <motion.div {...fadeSlideIn(0.4)}>
+            <p className="mx-auto mt-5 max-w-xl text-xl font-medium text-neutral-700 lg:mx-0">
+              A mixed-media specialist making photo and video for events, real
+              estate and brands.
             </p>
             <p className="mx-auto mt-2 max-w-xl text-lg text-neutral-500 lg:mx-0">
-              Events, real estate and brand stories across South Florida, with
-              fast delivery and same-day reels.
+              Based in Miami. Available wherever the shoot is.
             </p>
           </motion.div>
 
