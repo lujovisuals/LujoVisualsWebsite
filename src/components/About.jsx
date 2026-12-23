@@ -1,5 +1,6 @@
 import headshotUrl from '../Assets/Media (for website)/Headshot.JPG'
 import { Rings, Glow } from './Decor'
+import MountainScene from './MountainScene'
 
 const SOCIAL_LINKS = [
   {
@@ -39,6 +40,14 @@ function About() {
       <Rings className="-left-48 top-1/2 h-[36rem] w-[36rem] -translate-y-1/2" />
       <Glow className="left-[20%] top-1/3 h-80 w-80" color="rgba(214,170,120,0.12)" />
       <div className="relative shrink-0">
+        <MountainScene
+          variant="tall"
+          className="bottom-[8rem] left-1/2 h-[16.25rem] w-[26rem] -translate-x-1/2 sm:bottom-[10.4rem] sm:h-[21.25rem] sm:w-[34rem] lg:hidden"
+        />
+        <MountainScene
+          variant="wide"
+          className="bottom-[-1.5rem] right-0 hidden h-[30rem] w-[40rem] lg:block"
+        />
         <img
           src={headshotUrl}
           alt="Founder of LujoVisuals"
@@ -67,7 +76,7 @@ function About() {
           Behind LujoVisuals
         </h2>
         <p className="mt-6 text-base leading-relaxed text-neutral-500">
-          I'm Peter Nguyen, a Miami-based videographer and photographer and the founder of LujoVisuals. I came to this from engineering, so I care about getting the technical details right: clean audio, good light, files delivered on time. Most weeks I'm covering conferences and corporate events, filming listings for real estate agents, and making testimonial and brand videos for local businesses. When I'm not on a job, I'm climbing, hiking and filming outdoors, and I'd love to bring that same energy to adventure and outdoor brands. One person for photo and video, from the first call to the final delivery.
+          I'm Peter Nguyen, a Miami-based videographer and photographer and the founder of LujoVisuals. I came to this from <strong className="font-semibold text-neutral-900">engineering</strong>, so the technical details come built in: clean audio, good light, files delivered on time. But I'm a <strong className="font-semibold text-neutral-900">storyteller</strong> first. Every shoot starts with what the video is for and how it should feel, and I shoot with an artist's eye to get there. Most weeks I'm covering <strong className="font-semibold text-neutral-900">conferences and corporate events</strong>, filming listings for <strong className="font-semibold text-neutral-900">real estate agents</strong>, and making <strong className="font-semibold text-neutral-900">testimonial and brand videos</strong> for local businesses. When I'm not on a job, I'm climbing, hiking and filming outdoors, and I'd love to bring that same energy to adventure and outdoor brands. <strong className="font-semibold text-neutral-900">One person for photo and video</strong>, from the first call to the final delivery.
         </p>
       </div>
     </section>

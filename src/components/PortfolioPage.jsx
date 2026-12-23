@@ -36,10 +36,6 @@ function PortfolioPage({ onSelectProject, onBack }) {
 
         <div className="mt-8 flex flex-wrap gap-2">
           {[ALL, ...categories].map((category) => {
-            const count =
-              category === ALL
-                ? PROJECTS.length
-                : PROJECTS.filter((p) => p.category === category).length
             const active = filter === category
             return (
               <button
@@ -54,9 +50,6 @@ function PortfolioPage({ onSelectProject, onBack }) {
                 }`}
               >
                 {category}
-                <span className={active ? 'ml-1.5 text-neutral-400' : 'ml-1.5 text-neutral-400'}>
-                  {count}
-                </span>
               </button>
             )
           })}

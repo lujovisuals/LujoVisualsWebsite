@@ -29,7 +29,6 @@ function Featured({ onSelectProject, onViewAll }) {
           className="mt-14 inline-flex items-center gap-2 rounded-full bg-neutral-900 px-7 py-3.5 text-sm font-semibold text-white transition-transform hover:scale-105 hover:bg-neutral-800"
         >
           View All Work
-          <span className="text-neutral-400">({PROJECTS.length})</span>
           <span aria-hidden="true">&rarr;</span>
         </button>
       )}
