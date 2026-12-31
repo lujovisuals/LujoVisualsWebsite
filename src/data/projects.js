@@ -28,7 +28,7 @@ Object.entries(rawThumbnails).forEach(([path, url]) => {
 // its folder name.
 const TITLES = {
   'Global Family Office Investment Summit': 'Family Office Investment Summit',
-  'Real Estate': 'Coral Gables Home Listing',
+  'Real Estate': 'Coral Gables Listing Films',
   'Doctor Dental Conference': 'Dental Conference Keynote',
   'FTC Solar': 'FTC Solar Product Showcase',
   'Renegade Insurance': 'Renegade Insurance Testimonial',
@@ -39,9 +39,12 @@ const TITLES = {
   'Crypto Monday': 'Crypto Monday Fintech Meetup',
   'Droidcon Orlando': 'Droidcon + Fluttercon Orlando',
   'Tissue World Miami': 'Tissue World Miami Trade Show',
+  'Hogar Property Management': 'Hogar Property Management Reels',
 }
 
 const DESCRIPTIONS = {
+  'Hogar Property Management':
+    'An ongoing series of social reels for Hogar, a Miami short-term rental management company: brand intros, neighborhood walks, drone property tours, behind-the-scenes crew days and owner-results explainers.',
   'Droidcon Orlando':
     'Event photography for droidcon + Fluttercon USA in Orlando: keynotes, panels, live podcast sessions, sponsor booths and the energy between talks.',
   'Biostimulants World Congress':
@@ -51,7 +54,13 @@ const DESCRIPTIONS = {
   'Amira Dental Retreat':
     'Dr. Calin Pop teaching dental photography at the Amira Aesthetics Dental Retreat: live demos on stage, an engaged room of dentists and moments from the event.',
   'Real Estate':
-    'Cinematic listing films and bright HDR photography for homes in Coral Gables and across Miami, made to help a listing stand out.',
+    'Two cinematic listing films for a home in Coral Gables: a full home tour and a walkthrough, made to help the listing stand out online.',
+  'SW 83rd Ave Home':
+    'Bright HDR photography for a renovated two-story home in Westchester: curb appeal, a tropical backyard, open living spaces, the kitchen, bedrooms and spa-style baths.',
+  'SW 79th St Renovation':
+    'Drone, exterior and interior photography for a freshly renovated single-story home in southwest Miami, from overhead lot views to the new kitchen and baths.',
+  'SW 19th St Bungalow':
+    'Listing photography for a classic Miami bungalow: the front facade, a lush backyard with patio and garden, a sunlit family room, bedrooms and updated baths.',
   'Miami Swim Week':
     'Runway and backstage coverage from Miami Swim Week at Paraiso: the looks, the models and the energy behind the curtain.',
   AmigosMeet:
@@ -106,6 +115,16 @@ const VIDEOS = {
     { title: 'Salsa night', id: 'ma-J4yrZdiEY', shape: 'vertical' },
     { title: 'Community walk', id: 'w5jmXVsPSKH_', shape: 'vertical' },
   ],
+  'Hogar Property Management': [
+    { title: 'Hogar intro', id: '_0KAL-awFLRE', shape: 'vertical' },
+    { title: 'Property damage, by the numbers', id: '5bi2Qm6szLuK', shape: 'vertical' },
+    { title: 'Little Havana', id: 'Kn2bOL_PxpWy', shape: 'vertical' },
+    { title: 'Behind the scenes: cleaning crew', id: '-CTt5r0lyExB', shape: 'vertical' },
+    { title: 'Vizcaya location tour', id: '2OoQKO-OcjhP', shape: 'vertical' },
+    { title: 'Raising the nightly rate', id: 'W8fSba9xYfUT', shape: 'vertical' },
+    { title: 'Owner results: P&L', id: 'JzPvpbhWHAut', shape: 'vertical' },
+    { title: 'Life at Vizcaya', id: '5XzP9aP3K44P', shape: 'vertical' },
+  ],
   'Vivo Smartphone Photoshoot': [
     { title: 'Behind the scenes', id: 'Pw5T2TK4vOw', host: 'youtube', shape: 'wide' },
   ],
@@ -138,15 +157,19 @@ const CATEGORIES = {
   'Bridal Shower': 'Events',
   AmigosMeet: 'Events',
   'Real Estate': 'Real Estate',
+  'Hogar Property Management': 'Real Estate',
+  'SW 83rd Ave Home': 'Real Estate',
+  'SW 79th St Renovation': 'Real Estate',
+  'SW 19th St Bungalow': 'Real Estate',
   'Miami Swim Week': 'Brand & Fashion',
   'Vivo Smartphone Photoshoot': 'Brand & Fashion',
-  'FTC Solar': 'Corporate',
-  'Renegade Insurance': 'Testimonials',
-  Snappt: 'Testimonials',
+  'FTC Solar': 'Corporate & Testimonials',
+  'Renegade Insurance': 'Corporate & Testimonials',
+  Snappt: 'Corporate & Testimonials',
 }
 
 // Order of the filter buttons.
-export const CATEGORY_ORDER = ['Conferences', 'Events', 'Real Estate', 'Testimonials', 'Brand & Fashion', 'Corporate', 'Other']
+export const CATEGORY_ORDER = ['Conferences', 'Events', 'Real Estate', 'Corporate & Testimonials', 'Brand & Fashion', 'Other']
 
 // How many projects the homepage shows before "View all work".
 export const FEATURED_COUNT = 9
@@ -154,13 +177,17 @@ export const FEATURED_COUNT = 9
 // Order of the portfolio cards. Anything not listed goes at the end.
 const ORDER = [
   'Global Family Office Investment Summit',
-  'Real Estate',
+  'SW 83rd Ave Home',
   'Miami Swim Week',
   'Droidcon Orlando',
+  'Hogar Property Management',
   'Doctor Dental Conference',
   'FTC Solar',
   'Renegade Insurance',
+  'Real Estate',
   'Snappt',
+  'SW 79th St Renovation',
+  'SW 19th St Bungalow',
   'Biostimulants World Congress',
   'Tissue World Miami',
   'Amira Dental Retreat',
