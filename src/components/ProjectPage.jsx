@@ -72,13 +72,15 @@ function ProjectPage({ project, onBack }) {
           </div>
         )}
 
-        <div className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        {/* Masonry: photos stack in two columns at their own shape, so mixed
+            vertical and horizontal shots fit together with no empty gaps. */}
+        <div className="mt-14 columns-1 gap-6 sm:columns-2">
           {project.images.map((src, index) => (
             <img
               key={src}
               src={src}
               alt={`${project.name} photo ${index + 1}`}
-              className="w-full rounded-2xl object-cover shadow-sm"
+              className="mb-6 block w-full break-inside-avoid rounded-2xl shadow-sm"
               loading="lazy"
             />
           ))}
