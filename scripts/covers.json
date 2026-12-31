@@ -1,6 +1,23 @@
 {
   "_how": "Pick a card cover by time instead of uploading a picture. Key = project name (same as its card), video = a file in _raw-videos, time = minutes:seconds into the video. Then double-click 'Make Covers.command'.",
-  "Miami Swim Week": { "video": "MiamiSwimWeekFashionShow2.mp4", "time": "0:28.5" },
-  "AmigosMeet": { "video": "Salsa.mp4", "time": "0:16.6" },
-  "Vivo Smartphone Photoshoot": { "video": "Vivo Photoshoot.mp4", "time": "0:08" }
+  "Miami Swim Week": {
+    "video": "MiamiSwimWeekFashionShow2.mp4",
+    "time": "0:28.5"
+  },
+  "AmigosMeet": {
+    "video": "Salsa.mp4",
+    "time": "0:16.6"
+  },
+  "Vivo Smartphone Photoshoot": {
+    "video": "Vivo Photoshoot.mp4",
+    "time": "0:08"
+  },
+  "Renegade Insurance": {
+    "video": "Renegade Insurance.mp4",
+    "time": "0:05"
+  },
+  "Snappt": {
+    "video": "Snappt.mp4",
+    "time": "0:05"
+  }
 }

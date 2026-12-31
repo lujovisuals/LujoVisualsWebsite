@@ -22,7 +22,34 @@ Object.entries(rawThumbnails).forEach(([path, url]) => {
 
 // Hand-written blurb per project. Falls back to a generic line for any
 // folder that isn't listed here, so new project folders still work.
+// Display titles shown on cards and project pages. The key is the
+// project's folder/file name (kept as-is so links and covers keep
+// working); the value is what visitors read. Anything not listed shows
+// its folder name.
+const TITLES = {
+  'Global Family Office Investment Summit': 'Family Office Investment Summit',
+  'Real Estate': 'Coral Gables Home Listing',
+  'Doctor Dental Conference': 'Dental Conference Keynote',
+  'FTC Solar': 'FTC Solar Product Showcase',
+  'Renegade Insurance': 'Renegade Insurance Testimonial',
+  Snappt: 'Snappt Testimonial',
+  'Vivo Smartphone Photoshoot': 'Vivo Street Fashion Shoot',
+  AmigosMeet: 'AmigosMeet Social Club Events',
+  'Bridal Shower': 'Golden Hour Bridal Shower',
+  'Crypto Monday': 'Crypto Monday Fintech Meetup',
+  'Droidcon Orlando': 'Droidcon + Fluttercon Orlando',
+  'Tissue World Miami': 'Tissue World Miami Trade Show',
+}
+
 const DESCRIPTIONS = {
+  'Droidcon Orlando':
+    'Event photography for droidcon + Fluttercon USA in Orlando: keynotes, panels, live podcast sessions, sponsor booths and the energy between talks.',
+  'Biostimulants World Congress':
+    'Conference coverage at the Biostimulants World Congress in Sacramento: keynotes and panels, award presentations, partnership signings and a packed exhibit hall.',
+  'Tissue World Miami':
+    'Trade show coverage for Tissue World Miami: conference sessions, exhibitor booths and networking across the show floor.',
+  'Amira Dental Retreat':
+    'Dr. Calin Pop teaching dental photography at the Amira Aesthetics Dental Retreat: live demos on stage, an engaged room of dentists and moments from the event.',
   'Real Estate':
     'Cinematic listing films and bright HDR photography for homes in Coral Gables and across Miami, made to help a listing stand out.',
   'Miami Swim Week':
@@ -39,6 +66,10 @@ const DESCRIPTIONS = {
     'Professional coverage of a dental industry conference, from keynote talks and panel discussions to the busy expo floor.',
   'FTC Solar':
     'Corporate event photography for a solar energy leader — product showcases, team portraits, and on-site highlights.',
+  'Renegade Insurance':
+    'A client testimonial for Renegade Insurance: Frank Lazzara shares his experience in his own words, filmed and edited to build trust with new customers.',
+  Snappt:
+    'A customer testimonial for Snappt: Joe tells his story on camera, shot and edited as a clean, credible interview.',
   'Global Family Office Investment Summit':
     'An elegant, editorial look at a summit for global investors — panels, receptions, and the quiet moments in between.',
 }
@@ -76,7 +107,13 @@ const VIDEOS = {
     { title: 'Community walk', id: 'w5jmXVsPSKH_', shape: 'vertical' },
   ],
   'Vivo Smartphone Photoshoot': [
-    { title: 'Behind the scenes', id: 'tOF7FZmQIzAq', shape: 'wide' },
+    { title: 'Behind the scenes', id: 'Pw5T2TK4vOw', host: 'youtube', shape: 'wide' },
+  ],
+  'Renegade Insurance': [
+    { title: 'Frank Lazzara testimonial', id: '9rDlMURXlnA', host: 'youtube', shape: 'wide' },
+  ],
+  Snappt: [
+    { title: 'Joe testimonial', id: 'fwKu4YR4AJa5', shape: 'wide' },
   ],
 }
 
@@ -91,19 +128,25 @@ const COVER_POSITION = {
 // Category for the filter buttons on the Portfolio page.
 // Anything not listed here shows up under "Other".
 const CATEGORIES = {
-  'Global Family Office Investment Summit': 'Events',
-  'Doctor Dental Conference': 'Events',
-  'Crypto Monday': 'Events',
+  'Global Family Office Investment Summit': 'Conferences',
+  'Doctor Dental Conference': 'Conferences',
+  'Crypto Monday': 'Conferences',
+  'Droidcon Orlando': 'Conferences',
+  'Biostimulants World Congress': 'Conferences',
+  'Tissue World Miami': 'Conferences',
+  'Amira Dental Retreat': 'Conferences',
   'Bridal Shower': 'Events',
   AmigosMeet: 'Events',
   'Real Estate': 'Real Estate',
   'Miami Swim Week': 'Brand & Fashion',
   'Vivo Smartphone Photoshoot': 'Brand & Fashion',
   'FTC Solar': 'Corporate',
+  'Renegade Insurance': 'Testimonials',
+  Snappt: 'Testimonials',
 }
 
 // Order of the filter buttons.
-export const CATEGORY_ORDER = ['Events', 'Real Estate', 'Brand & Fashion', 'Corporate', 'Other']
+export const CATEGORY_ORDER = ['Conferences', 'Events', 'Real Estate', 'Testimonials', 'Brand & Fashion', 'Corporate', 'Other']
 
 // How many projects the homepage shows before "View all work".
 export const FEATURED_COUNT = 9
@@ -113,8 +156,14 @@ const ORDER = [
   'Global Family Office Investment Summit',
   'Real Estate',
   'Miami Swim Week',
+  'Droidcon Orlando',
   'Doctor Dental Conference',
   'FTC Solar',
+  'Renegade Insurance',
+  'Snappt',
+  'Biostimulants World Congress',
+  'Tissue World Miami',
+  'Amira Dental Retreat',
   'Vivo Smartphone Photoshoot',
   'AmigosMeet',
   'Bridal Shower',
@@ -151,7 +200,7 @@ export const PROJECTS = Array.from(projectsByFolder.entries())
   .sort(([a], [b]) => rank(a) - rank(b))
   .map(([name, images]) => ({
     id: name.toLowerCase().replace(/\s+/g, '-'),
-    name,
+    name: TITLES[name] || name,
     thumbnail: thumbnailsByFolder.get(name) || images[0],
     images,
     videos: (VIDEOS[name] || []).map((video) => ({
@@ -165,7 +214,7 @@ export const PROJECTS = Array.from(projectsByFolder.entries())
     coverPosition: COVER_POSITION[name] || '50% 50%',
     description:
       DESCRIPTIONS[name] ||
-      `A behind-the-scenes look at ${name}, captured by LujoVisuals.`,
+      `A behind-the-scenes look at ${TITLES[name] || name}, captured by LujoVisuals.`,
     // Tag shown on each portfolio card, worked out from what the project has.
     mediaTag:
       images.length && VIDEOS[name]

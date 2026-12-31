@@ -241,7 +241,10 @@ function Home({ onOpenContact }) {
         <div className="text-center lg:text-left">
           <motion.div {...fadeSlideIn(0)}>
             <span className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-1.5 text-xs font-semibold text-neutral-700 shadow-sm">
-              <span className="h-2 w-2 rounded-full bg-green-500" />
+              <span className="status-dot relative flex h-2.5 w-2.5" aria-hidden="true">
+                <span className="status-dot-ring absolute inset-0 rounded-full bg-green-400" />
+                <span className="status-dot-core relative h-2.5 w-2.5 rounded-full bg-green-500" />
+              </span>
               Available for Inquiries
             </span>
           </motion.div>
