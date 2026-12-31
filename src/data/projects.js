@@ -176,25 +176,26 @@ export const FEATURED_COUNT = 9
 
 // Order of the portfolio cards. Anything not listed goes at the end.
 const ORDER = [
-  'Global Family Office Investment Summit',
-  'SW 83rd Ave Home',
+  // Home page shows the first 9 (FEATURED_COUNT); the rest are on the Portfolio page.
   'Miami Swim Week',
+  'Amira Dental Retreat',
   'Droidcon Orlando',
-  'Hogar Property Management',
-  'Doctor Dental Conference',
-  'FTC Solar',
   'Renegade Insurance',
+  'Vivo Smartphone Photoshoot',
+  'AmigosMeet',
+  'Bridal Shower',
+  'Hogar Property Management',
+  'SW 83rd Ave Home',
+  'Biostimulants World Congress',
+  'FTC Solar',
+  'Tissue World Miami',
   'Real Estate',
   'Snappt',
   'SW 79th St Renovation',
   'SW 19th St Bungalow',
-  'Biostimulants World Congress',
-  'Tissue World Miami',
-  'Amira Dental Retreat',
-  'Vivo Smartphone Photoshoot',
-  'AmigosMeet',
-  'Bridal Shower',
+  'Doctor Dental Conference',
   'Crypto Monday',
+  'Global Family Office Investment Summit',
 ]
 
 const projectsByFolder = new Map()
